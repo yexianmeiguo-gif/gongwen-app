@@ -1,0 +1,78 @@
+<!--统计报表页面-->
+<view class="container container-sm" style="padding-bottom: 160rpx;">
+  <!-- Security Watermark -->
+  <view class="watermark">
+    <view class="watermark-text" wx:for="{{9}}" wx:key="index">{{userInfo.name}} 管理员 内部公文严禁外传</view>
+  </view>
+
+  <!-- Header -->
+  <view style="margin: 32rpx 0 24rpx; position: relative; z-index: 10;">
+    <view class="text-2xl font-bold">统计报表</view>
+    <view class="text-sm text-secondary" style="margin-top: 8rpx;">数据分析与趋势</view>
+  </view>
+
+  <!-- Overall Stats -->
+  <view class="card" style="margin-bottom: 32rpx; position: relative; z-index: 10;">
+    <view class="text-lg font-bold" style="margin-bottom: 24rpx;">整体数据</view>
+    <view style="display: grid; grid-template-columns: 1fr 1fr; gap: 24rpx;">
+      <view style="padding: 24rpx; background: var(--color-surface); border-radius: 12rpx; text-align: center;">
+        <view class="text-2xl font-bold text-primary">{{totalStats.total_appointments}}</view>
+        <view class="text-xs text-secondary" style="margin-top: 8rpx;">总预约数</view>
+      </view>
+      <view style="padding: 24rpx; background: var(--color-surface); border-radius: 12rpx; text-align: center;">
+        <view class="text-2xl font-bold text-success">{{totalStats.completed_rate}}%</view>
+        <view class="text-xs text-secondary" style="margin-top: 8rpx;">完成率</view>
+      </view>
+      <view style="padding: 24rpx; background: var(--color-surface); border-radius: 12rpx; text-align: center;">
+        <view class="text-2xl font-bold">{{totalStats.avg_duration}}</view>
+        <view class="text-xs text-secondary" style="margin-top: 8rpx;">平均时长(分)</view>
+      </view>
+      <view style="padding: 24rpx; background: var(--color-surface); border-radius: 12rpx; text-align: center;">
+        <view class="text-2xl font-bold text-warning">{{totalStats.urgent_count}}</view>
+        <view class="text-xs text-secondary" style="margin-top: 8rpx;">特急/特提</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- Daily Trend -->
+  <view class="card" style="margin-bottom: 32rpx; position: relative; z-index: 10;">
+    <view class="text-lg font-bold" style="margin-bottom: 24rpx;">近7日趋势</view>
+    <view style="padding: 24rpx; background: var(--color-surface); border-radius: 12rpx;">
+      <view wx:for="{{dailyTrend}}" wx:key="date" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16rpx;">
+        <view class="text-sm">{{item.date}}</view>
+        <view style="display: flex; align-items: center; gap: 16rpx;">
+          <view style="width: {{item.count * 10}}rpx; height: 16rpx; background: var(--color-primary); border-radius: 8rpx;"></view>
+          <view class="text-sm font-semibold" style="min-width: 60rpx; text-align: right;">{{item.count}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- By Department -->
+  <view class="card" style="margin-bottom: 32rpx; position: relative; z-index: 10;">
+    <view class="text-lg font-bold" style="margin-bottom: 24rpx;">各部门统计</view>
+    <view style="padding: 24rpx; background: var(--color-surface); border-radius: 12rpx;">
+      <view wx:for="{{deptStats}}" wx:key="dept" style="display: flex; justify-content: space-between; margin-bottom: 16rpx;">
+        <view class="text-sm">{{item.dept}}</view>
+        <view class="text-sm font-semibold">{{item.count}} 次</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- By Leader -->
+  <view class="card" style="position: relative; z-index: 10;">
+    <view class="text-lg font-bold" style="margin-bottom: 24rpx;">领导接待量</view>
+    <view style="padding: 24rpx; background: var(--color-surface); border-radius: 12rpx;">
+      <view wx:for="{{leaderStats}}" wx:key="leader" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16rpx;">
+        <view style="flex: 1;">
+          <view class="text-sm font-semibold">{{item.leader}}</view>
+          <view class="text-xs text-tertiary" style="margin-top: 2rpx;">{{item.dept}}</view>
+        </view>
+        <view style="display: flex; align-items: center; gap: 16rpx;">
+          <view style="width: {{item.count * 8}}rpx; height: 12rpx; background: var(--color-success); border-radius: 6rpx;"></view>
+          <view class="text-sm font-semibold" style="min-width: 60rpx; text-align: right;">{{item.count}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

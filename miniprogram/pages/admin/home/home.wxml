@@ -1,0 +1,109 @@
+<!--管理端首页-->
+<view class="container container-sm" style="padding-bottom: 160rpx;">
+  <!-- Security Watermark -->
+  <view class="watermark">
+    <view class="watermark-text" wx:for="{{9}}" wx:key="index">{{userInfo.name}} 管理员 内部公文严禁外传</view>
+  </view>
+
+  <!-- Header -->
+  <view style="margin: 32rpx 0; position: relative; z-index: 10;">
+    <view class="text-2xl font-bold">管理中心</view>
+    <view class="text-sm text-secondary" style="margin-top: 8rpx;">系统运营数据总览</view>
+  </view>
+
+  <!-- Quick Stats -->
+  <view style="display: grid; grid-template-columns: 1fr 1fr; gap: 16rpx; margin-bottom: 32rpx; position: relative; z-index: 10;">
+    <view class="card" style="text-align: center; padding: 32rpx;">
+      <view class="text-2xl font-bold text-primary">{{stats.total_users || 0}}</view>
+      <view class="text-xs text-secondary" style="margin-top: 8rpx;">注册用户</view>
+    </view>
+    <view class="card" style="text-align: center; padding: 32rpx;">
+      <view class="text-2xl font-bold text-primary">{{stats.total_leaders || 0}}</view>
+      <view class="text-xs text-secondary" style="margin-top: 8rpx;">在岗领导</view>
+    </view>
+    <view class="card" style="text-align: center; padding: 32rpx;">
+      <view class="text-2xl font-bold text-success">{{stats.today_appointments || 0}}</view>
+      <view class="text-xs text-secondary" style="margin-top: 8rpx;">今日预约</view>
+    </view>
+    <view class="card" style="text-align: center; padding: 32rpx;">
+      <view class="text-2xl font-bold text-success">{{stats.today_completed || 0}}</view>
+      <view class="text-xs text-secondary" style="margin-top: 8rpx;">今日完成</view>
+    </view>
+  </view>
+
+  <!-- Today Overview -->
+  <view class="card" style="margin-bottom: 32rpx; position: relative; z-index: 10;">
+    <view class="text-lg font-bold" style="margin-bottom: 24rpx;">今日概况</view>
+    <view style="padding: 24rpx; background: var(--color-surface); border-radius: 12rpx;">
+      <view class="text-sm" style="display: flex; justify-content: space-between; margin-bottom: 16rpx;">
+        <view class="text-secondary">待叫号</view>
+        <view class="font-semibold">{{stats.waiting || 0}} 个</view>
+      </view>
+      <view class="text-sm" style="display: flex; justify-content: space-between; margin-bottom: 16rpx;">
+        <view class="text-secondary">叫号中</view>
+        <view class="font-semibold text-warning">{{stats.calling || 0}} 个</view>
+      </view>
+      <view class="text-sm" style="display: flex; justify-content: space-between; margin-bottom: 16rpx;">
+        <view class="text-secondary">已完成</view>
+        <view class="font-semibold text-success">{{stats.completed || 0}} 个</view>
+      </view>
+      <view class="text-sm" style="display: flex; justify-content: space-between;">
+        <view class="text-secondary">已取消</view>
+        <view class="font-semibold text-tertiary">{{stats.cancelled || 0}} 个</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- Quick Actions -->
+  <view style="margin-bottom: 24rpx; position: relative; z-index: 10;">
+    <view class="text-lg font-bold">快速操作</view>
+  </view>
+
+  <view style="display: grid; grid-template-columns: 1fr 1fr; gap: 16rpx; margin-bottom: 32rpx; position: relative; z-index: 10;">
+    <view class="card" bindtap="goUsers" style="text-align: center; padding: 40rpx 24rpx;">
+      <view style="width: 96rpx; height: 96rpx; margin: 0 auto 16rpx; background: var(--color-primary-light); border-radius: 48rpx; display: flex; align-items: center; justify-content: center;">
+        <text style="font-size: 56rpx;">👥</text>
+      </view>
+      <view class="font-semibold text-base">用户管理</view>
+    </view>
+
+    <view class="card" bindtap="goStatistics" style="text-align: center; padding: 40rpx 24rpx;">
+      <view style="width: 96rpx; height: 96rpx; margin: 0 auto 16rpx; background: var(--color-surface); border-radius: 48rpx; display: flex; align-items: center; justify-content: center;">
+        <text style="font-size: 56rpx;">📊</text>
+      </view>
+      <view class="font-semibold text-base">统计报表</view>
+    </view>
+
+    <view class="card" bindtap="goSettings" style="text-align: center; padding: 40rpx 24rpx;">
+      <view style="width: 96rpx; height: 96rpx; margin: 0 auto 16rpx; background: var(--color-surface); border-radius: 48rpx; display: flex; align-items: center; justify-content: center;">
+        <text style="font-size: 56rpx;">⚙️</text>
+      </view>
+      <view class="font-semibold text-base">系统设置</view>
+    </view>
+
+    <view class="card" style="text-align: center; padding: 40rpx 24rpx; opacity: 0.5;">
+      <view style="width: 96rpx; height: 96rpx; margin: 0 auto 16rpx; background: var(--color-surface); border-radius: 48rpx; display: flex; align-items: center; justify-content: center;">
+        <text style="font-size: 56rpx;">📥</text>
+      </view>
+      <view class="font-semibold text-base">数据导出</view>
+      <view class="text-xs text-tertiary" style="margin-top: 4rpx;">敬请期待</view>
+    </view>
+  </view>
+
+  <!-- Recent Activity -->
+  <view style="margin-bottom: 24rpx; position: relative; z-index: 10;">
+    <view class="text-lg font-bold">最近活动</view>
+  </view>
+
+  <view class="card" wx:for="{{recentActivity}}" wx:key="id" style="margin-bottom: 16rpx; position: relative; z-index: 10;">
+    <view style="display: flex; align-items: center; gap: 16rpx;">
+      <view style="width: 64rpx; height: 64rpx; background: var(--color-surface); border-radius: 32rpx; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+        <text style="font-size: 32rpx;">{{item.icon}}</text>
+      </view>
+      <view style="flex: 1; min-width: 0;">
+        <view class="text-sm font-semibold" style="margin-bottom: 4rpx;">{{item.title}}</view>
+        <view class="text-xs text-secondary">{{item.time}}</view>
+      </view>
+    </view>
+  </view>
+</view>

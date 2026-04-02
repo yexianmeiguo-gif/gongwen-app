@@ -1,0 +1,76 @@
+<!--接待记录页面-->
+<view class="container container-sm" style="padding-bottom: 160rpx;">
+  <!-- Security Watermark -->
+  <view class="watermark">
+    <view class="watermark-text" wx:for="{{9}}" wx:key="index">{{userInfo.name}} {{userInfo.phone.slice(-4)}} 内部公文严禁外传</view>
+  </view>
+
+  <!-- Page Title -->
+  <view class="mb-8 mt-4" style="position: relative; z-index: 10;">
+    <view class="text-2xl font-bold text-primary">接待记录</view>
+    <view class="text-sm text-secondary" style="margin-top: 8rpx;">历史完成的签批记录</view>
+  </view>
+
+  <!-- Statistics Card -->
+  <view class="card" style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24rpx; text-align: center; margin-bottom: 48rpx; position: relative; z-index: 10;">
+    <view>
+      <view class="text-2xl font-bold text-primary">{{statistics.today || 0}}</view>
+      <view class="text-xs text-secondary" style="margin-top: 8rpx;">今日完成</view>
+    </view>
+    <view>
+      <view class="text-2xl font-bold text-success">{{statistics.this_week || 0}}</view>
+      <view class="text-xs text-secondary" style="margin-top: 8rpx;">本周完成</view>
+    </view>
+    <view>
+      <view class="text-2xl font-bold" style="color: var(--color-primary);">{{statistics.this_month || 0}}</view>
+      <view class="text-xs text-secondary" style="margin-top: 8rpx;">本月完成</view>
+    </view>
+  </view>
+
+  <!-- History List -->
+  <view wx:if="{{history.length > 0}}" style="position: relative; z-index: 10;">
+    <view class="card" wx:for="{{history}}" wx:key="id" style="margin-bottom: 24rpx;">
+      <!-- Header -->
+      <view style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 24rpx;">
+        <view style="flex: 1;">
+          <view class="font-bold text-lg" style="margin-bottom: 6rpx;">{{item.user_name}}</view>
+          <view class="text-xs text-secondary">{{item.user_dept}} · {{item.type}}</view>
+        </view>
+        <view class="badge badge-completed">已完成</view>
+      </view>
+
+      <!-- Details -->
+      <view style="padding: 24rpx; background: var(--color-surface); border-radius: 12rpx;">
+        <view class="text-sm" style="display: flex; justify-content: space-between; margin-bottom: 16rpx;">
+          <view class="text-secondary">紧急程度</view>
+          <view class="badge badge-{{item.urgency}}">{{item.urgency_label}}</view>
+        </view>
+        <view class="text-sm" style="display: flex; justify-content: space-between; margin-bottom: 16rpx;">
+          <view class="text-secondary">预计时长</view>
+          <view>{{item.estimated_duration}} 分钟</view>
+        </view>
+        <view class="text-sm" style="display: flex; justify-content: space-between; margin-bottom: 16rpx;" wx:if="{{item.actual_duration}}">
+          <view class="text-secondary">实际用时</view>
+          <view class="{{item.actual_duration > item.estimated_duration ? 'text-error' : 'text-success'}} font-semibold">
+            {{item.actual_duration}} 分钟
+          </view>
+        </view>
+        <view class="text-sm" style="display: flex; justify-content: space-between;">
+          <view class="text-secondary">完成时间</view>
+          <view>{{item.complete_time}}</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- Load More -->
+    <view style="text-align: center; padding: 48rpx 0;" wx:if="{{hasMore}}">
+      <button class="btn btn-secondary" style="max-width: 500rpx; margin: 0 auto;" bindtap="loadMore">加载更多</button>
+    </view>
+  </view>
+
+  <!-- Empty State -->
+  <view class="empty-state" wx:else style="margin-top: 96rpx; position: relative; z-index: 10;">
+    <text style="font-size: 96rpx; display: block; margin-bottom: 24rpx;">📋</text>
+    <text>暂无接待记录</text>
+  </view>
+</view>

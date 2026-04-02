@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "排队状态",
+  "navigationBarBackgroundColor": "#00378a",
+  "navigationBarTextStyle": "white",
+  "enablePullDownRefresh": true,
+  "backgroundColor": "#f7f9fc"
+}

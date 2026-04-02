@@ -1,0 +1,26 @@
+# OpenClaw 工作区文件
+MEMORY.md
+SESSION-STATE.md
+working-buffer.md
+HEARTBEAT.md
+memory/
+.learnings/
+
+# Node.js
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# 环境变量
+.env
+.env.local
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# 编辑器
+.vscode/
+.idea/
+*.swp
+*.swo

@@ -1,0 +1,123 @@
+<!--办事人员首页-->
+<view class="container container-sm" style="padding-bottom: 160rpx;">
+  <!-- Security Watermark -->
+  <view class="watermark">
+    <view class="watermark-text" wx:for="{{9}}" wx:key="index">{{userInfo.name}} {{userInfo.phone.slice(-4)}} 内部公文严禁外传</view>
+  </view>
+
+  <!-- Page Title -->
+  <view class="mb-8 mt-4" style="position: relative; z-index: 10;">
+    <view class="text-2xl font-bold" style="color: var(--color-primary); letter-spacing: -1rpx;">实时排队状态</view>
+    <view class="text-sm" style="color: var(--color-on-surface-variant); margin-top: 8rpx;">数据每 30 秒自动更新</view>
+  </view>
+
+  <!-- Welcome Bento Card -->
+  <view class="card" style="background: linear-gradient(135deg, var(--color-primary-container) 0%, var(--color-primary) 100%); color: white; margin-bottom: 64rpx; position: relative; z-index: 10;">
+    <!-- Decorative Circle -->
+    <view style="position: absolute; top: -160rpx; right: -160rpx; width: 400rpx; height: 400rpx; background: rgba(255,255,255,0.1); border-radius: 200rpx;"></view>
+    
+    <view style="position: relative; z-index: 1;">
+      <view style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 48rpx;">
+        <view>
+          <view style="font-size: 28rpx; opacity: 0.8; margin-bottom: 16rpx;">欢迎回来</view>
+          <view class="text-2xl font-extrabold">{{userInfo.name}}</view>
+          <view class="text-xs" style="opacity: 0.7; margin-top: 16rpx;">{{userInfo.dept_name}} · {{userInfo.position}}</view>
+        </view>
+        <view style="width: 120rpx; height: 120rpx; border-radius: 60rpx; background: white; display: flex; align-items: center; justify-content: center; font-size: 60rpx;">
+          👤
+        </view>
+      </view>
+
+      <!-- Statistics -->
+      <view style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32rpx; padding: 48rpx; background: rgba(255,255,255,0.1); border-radius: 32rpx; backdrop-filter: blur(40rpx);">
+        <view style="text-align: center;">
+          <view style="font-size: 72rpx; font-weight: 800; line-height: 1;">2</view>
+          <view class="text-xs" style="opacity: 0.8; margin-top: 12rpx;">待叫号</view>
+        </view>
+        <view style="text-align: center;">
+          <view style="font-size: 72rpx; font-weight: 800; line-height: 1;">0</view>
+          <view class="text-xs" style="opacity: 0.8; margin-top: 12rpx;">叫号中</view>
+        </view>
+        <view style="text-align: center;">
+          <view style="font-size: 72rpx; font-weight: 800; line-height: 1;">5</view>
+          <view class="text-xs" style="opacity: 0.8; margin-top: 12rpx;">已完成</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- Quick Actions -->
+  <view style="margin-bottom: 32rpx; position: relative; z-index: 10;">
+    <view class="text-lg font-bold" style="margin-bottom: 32rpx;">快速操作</view>
+  </view>
+
+  <view style="display: grid; grid-template-columns: 1fr 1fr; gap: 48rpx; margin-bottom: 80rpx; position: relative; z-index: 10;">
+    <!-- New Appointment -->
+    <view class="card-flat" bindtap="goAppointment" style="text-align: center; padding: 80rpx 48rpx;">
+      <view style="width: 128rpx; height: 128rpx; margin: 0 auto 32rpx; background: var(--color-primary-fixed); border-radius: 64rpx; display: flex; align-items: center; justify-content: center;">
+        <text style="font-size: 80rpx;">📝</text>
+      </view>
+      <view class="font-bold text-base" style="margin-bottom: 12rpx;">发起预约</view>
+      <view class="text-xs" style="color: var(--color-on-surface-variant);">新建签批预约</view>
+    </view>
+
+    <!-- View Queue -->
+    <view class="card-flat" bindtap="goQueue" style="text-align: center; padding: 80rpx 48rpx;">
+      <view style="width: 128rpx; height: 128rpx; margin: 0 auto 32rpx; background: var(--color-secondary-container); border-radius: 64rpx; display: flex; align-items: center; justify-content: center;">
+        <text style="font-size: 80rpx;">⏱️</text>
+      </view>
+      <view class="font-bold text-base" style="margin-bottom: 12rpx;">查看排队</view>
+      <view class="text-xs" style="color: var(--color-on-surface-variant);">实时排队状态</view>
+    </view>
+  </view>
+
+  <!-- My Appointments -->
+  <view style="margin-bottom: 32rpx; position: relative; z-index: 10;">
+    <view style="display: flex; justify-content: space-between; align-items: center;">
+      <view class="text-lg font-bold">我的预约</view>
+      <view class="text-sm" style="color: var(--color-primary);" bindtap="goMine">查看全部 ›</view>
+    </view>
+  </view>
+
+  <!-- Appointment List -->
+  <view wx:if="{{appointments.length > 0}}" style="position: relative; z-index: 10;">
+    <view class="card" wx:for="{{appointments}}" wx:key="id" style="margin-bottom: 40rpx;">
+      <!-- Header -->
+      <view style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 32rpx;">
+        <view style="flex: 1;">
+          <view class="font-bold text-lg" style="margin-bottom: 8rpx;">{{item.leader_name}}</view>
+          <view class="text-xs" style="color: var(--color-on-surface-variant);">{{item.type}}</view>
+        </view>
+        <view class="badge badge-{{item.status}}">{{item.status_label}}</view>
+      </view>
+
+      <!-- Details -->
+      <view style="padding: 32rpx; background: var(--color-surface-container-low); border-radius: 24rpx; margin-bottom: 32rpx;">
+        <view class="text-sm" style="display: flex; justify-content: space-between; margin-bottom: 24rpx;">
+          <view style="color: var(--color-on-surface-variant);">紧急程度</view>
+          <view class="badge badge-{{item.urgency}}">{{item.urgency_label}}</view>
+        </view>
+        <view class="text-sm" style="display: flex; justify-content: space-between; margin-bottom: 24rpx;" wx:if="{{item.queue_position}}">
+          <view style="color: var(--color-on-surface-variant);">排队位次</view>
+          <view class="font-bold" style="color: var(--color-primary);">第 {{item.queue_position}} 位</view>
+        </view>
+        <view class="text-sm" style="display: flex; justify-content: space-between;">
+          <view style="color: var(--color-on-surface-variant);">预约时间</view>
+          <view>{{item.created_at}}</view>
+        </view>
+      </view>
+
+      <!-- Actions -->
+      <view style="display: flex; gap: 24rpx;" wx:if="{{item.status === 'waiting'}}">
+        <button class="btn btn-secondary" style="flex: 1; height: 96rpx; font-size: 32rpx;" bindtap="cancelAppointment" data-id="{{item.id}}">取消预约</button>
+        <button class="btn btn-primary" style="flex: 1; height: 96rpx; font-size: 32rpx;" bindtap="viewDetail" data-id="{{item.id}}">查看详情</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- Empty State -->
+  <view class="empty-state" wx:else style="position: relative; z-index: 10;">
+    <text style="font-size: 120rpx; display: block; margin-bottom: 32rpx;">📭</text>
+    <text>暂无预约记录</text>
+  </view>
+</view>

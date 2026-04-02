@@ -1,0 +1,5 @@
+<!--pages/test/test.wxml-->
+<view class="container">
+  <text>{{message}}</text>
+  <text>如果能看到这个页面，说明编译成功了！</text>
+</view>

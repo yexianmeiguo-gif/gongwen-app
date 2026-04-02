@@ -1,0 +1,24 @@
+/* pages/staff/mine/mine.wxss */
+
+.tab-normal {
+  flex: 1;
+  text-align: center;
+  padding: 20rpx 0;
+  font-size: 28rpx;
+  font-weight: 400;
+  color: var(--color-text-secondary);
+  border-radius: 0;
+  border-bottom: 2rpx solid transparent;
+  transition: all 0.2s;
+}
+
+.tab-active {
+  flex: 1;
+  text-align: center;
+  padding: 20rpx 0;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--color-primary);
+  border-radius: 0;
+  border-bottom: 2rpx solid var(--color-primary);
+}

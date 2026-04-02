@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: gongwen-appointment-api
+    env: node
+    buildCommand: cd backend && npm install
+    startCommand: cd backend && node src/main.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3000
+    healthCheckPath: /health

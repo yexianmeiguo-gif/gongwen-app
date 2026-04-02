@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>生成 TabBar 图标</title>
+</head>
+<body>
+  <canvas id="canvas" width="162" height="162"></canvas>
+  <script>
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    
+    // 图标配置
+    const icons = [
+      { name: 'home', emoji: '🏠', color: '#5f6368', activeColor: '#1a73e8' },
+      { name: 'queue', emoji: '📋', color: '#5f6368', activeColor: '#1a73e8' },
+      { name: 'mine', emoji: '👤', color: '#5f6368', activeColor: '#1a73e8' }
+    ];
+    
+    function drawIcon(emoji, color, filename) {
+      // 清空画布
+      ctx.clearRect(0, 0, 162, 162);
+      
+      // 绘制圆形背景
+      ctx.fillStyle = color === '#1a73e8' ? 'rgba(26, 115, 232, 0.1)' : 'transparent';
+      ctx.beginPath();
+      ctx.arc(81, 81, 70, 0, Math.PI * 2);
+      ctx.fill();
+      
+      // 绘制emoji
+      ctx.font = '80px Arial';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = color;
+      ctx.fillText(emoji, 81, 90);
+      
+      // 导出图片
+      canvas.toBlob(blob => {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+    }
+    
+    // 生成所有图标
+    let index = 0;
+    function generateNext() {
+      if (index >= icons.length * 2) {
+        console.log('✅ 所有图标生成完成！');
+        return;
+      }
+      
+      const iconIndex = Math.floor(index / 2);
+      const isActive = index % 2 === 1;
+      const icon = icons[iconIndex];
+      
+      const color = isActive ? icon.activeColor : icon.color;
+      const filename = `tab-${icon.name}${isActive ? '-active' : ''}.png`;
+      
+      console.log(`生成: ${filename}`);
+      drawIcon(icon.emoji, color, filename);
+      
+      index++;
+      setTimeout(generateNext, 500);
+    }
+    
+    generateNext();
+  </script>
+</body>
+</html>

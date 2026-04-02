@@ -1,0 +1,11 @@
+/* pages/test/test.wxss */
+.container {
+  padding: 40rpx;
+  text-align: center;
+}
+
+text {
+  display: block;
+  margin: 20rpx 0;
+  font-size: 32rpx;
+}

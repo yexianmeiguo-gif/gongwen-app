@@ -1,0 +1,82 @@
+<!--系统设置页面-->
+<view class="container container-sm" style="padding-bottom: 160rpx;">
+  <!-- Security Watermark -->
+  <view class="watermark">
+    <view class="watermark-text" wx:for="{{9}}" wx:key="index">{{userInfo.name}} 管理员 内部公文严禁外传</view>
+  </view>
+
+  <!-- Header -->
+  <view style="margin: 32rpx 0 24rpx; position: relative; z-index: 10;">
+    <view class="text-2xl font-bold">系统设置</view>
+    <view class="text-sm text-secondary" style="margin-top: 8rpx;">配置项管理</view>
+  </view>
+
+  <!-- Urgency Config -->
+  <view style="margin-bottom: 24rpx; position: relative; z-index: 10;">
+    <view class="text-lg font-bold">紧急程度配置</view>
+  </view>
+  <view class="card" wx:for="{{urgencyOptions}}" wx:key="value" style="margin-bottom: 16rpx; position: relative; z-index: 10;">
+    <view style="display: flex; justify-content: space-between; align-items: center;">
+      <view style="flex: 1;">
+        <view style="display: flex; align-items: center; gap: 12rpx;">
+          <view class="badge badge-{{item.value}}">{{item.label}}</view>
+          <view class="text-sm font-semibold">{{item.label}}</view>
+        </view>
+      </view>
+      <view style="display: flex; gap: 8rpx;">
+        <button class="btn btn-secondary" style="height: 56rpx; padding: 0 20rpx; font-size: 24rpx;" bindtap="editUrgency" data-value="{{item.value}}">编辑</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- Type Config -->
+  <view style="margin: 48rpx 0 24rpx; position: relative; z-index: 10;">
+    <view class="text-lg font-bold">事项类型配置</view>
+  </view>
+  <view class="card" wx:for="{{typeOptions}}" wx:key="value" style="margin-bottom: 16rpx; position: relative; z-index: 10;">
+    <view style="display: flex; justify-content: space-between; align-items: center;">
+      <view class="text-sm font-semibold">{{item.label}}</view>
+      <view style="display: flex; gap: 8rpx;">
+        <button class="btn btn-secondary" style="height: 56rpx; padding: 0 20rpx; font-size: 24rpx;" bindtap="editType" data-value="{{item.value}}">编辑</button>
+        <button class="btn" style="height: 56rpx; padding: 0 20rpx; font-size: 24rpx; background: var(--color-surface); color: var(--color-text-secondary); border: 1rpx solid var(--color-border);" bindtap="deleteType" data-value="{{item.value}}">删除</button>
+      </view>
+    </view>
+  </view>
+
+  <button class="btn btn-secondary" style="width: 100%; margin-top: 16rpx;" bindtap="addType">
+    ➕ 添加事项类型
+  </button>
+
+  <!-- Duration Config -->
+  <view style="margin: 48rpx 0 24rpx; position: relative; z-index: 10;">
+    <view class="text-lg font-bold">预计时长配置</view>
+  </view>
+  <view class="card" style="margin-bottom: 16rpx; position: relative; z-index: 10;">
+    <view style="display: flex; flex-wrap: wrap; gap: 16rpx;">
+      <view class="badge" wx:for="{{durationOptions}}" wx:key="value" style="background: var(--color-surface); color: var(--color-text-primary); border: 1rpx solid var(--color-border);">
+        {{item.label}}
+      </view>
+    </view>
+  </view>
+
+  <!-- System Info -->
+  <view style="margin: 48rpx 0 24rpx; position: relative; z-index: 10;">
+    <view class="text-lg font-bold">系统信息</view>
+  </view>
+  <view class="card" style="position: relative; z-index: 10;">
+    <view style="padding: 24rpx; background: var(--color-surface); border-radius: 12rpx;">
+      <view class="text-sm" style="display: flex; justify-content: space-between; margin-bottom: 16rpx;">
+        <view class="text-secondary">版本号</view>
+        <view>v0.2.0</view>
+      </view>
+      <view class="text-sm" style="display: flex; justify-content: space-between; margin-bottom: 16rpx;">
+        <view class="text-secondary">环境</view>
+        <view>开发环境</view>
+      </view>
+      <view class="text-sm" style="display: flex; justify-content: space-between;">
+        <view class="text-secondary">数据库</view>
+        <view>Mock 数据</view>
+      </view>
+    </view>
+  </view>
+</view>

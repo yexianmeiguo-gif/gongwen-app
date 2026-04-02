@@ -1,0 +1,167 @@
+<!--发起签批预约 - 完全对应 HTML 设计稿-->
+<view class="container container-sm" style="padding-bottom: 240rpx;">
+  <!-- Security Watermark Layer -->
+  <view class="watermark">
+    <view class="watermark-text" wx:for="{{9}}" wx:key="index">{{userInfo.name}} {{userInfo.phone.slice(-4)}} 内部公文严禁外传</view>
+  </view>
+
+  <!-- Instructional Header -->
+  <view class="mb-8 mt-4" style="position: relative; z-index: 10;">
+    <view class="text-2xl font-semibold" style="color: var(--color-on-surface); margin-bottom: 16rpx; letter-spacing: -1rpx;">请填写公文签批详情</view>
+    <view class="text-base" style="color: var(--color-on-surface-variant);">系统将根据您的预约内容自动匹配领导的空档时间。</view>
+  </view>
+
+  <!-- Form Section -->
+  <view style="position: relative; z-index: 10;">
+    <!-- Select Leader -->
+    <view style="margin-bottom: 80rpx;">
+      <view class="form-label">
+        <text class="required">*</text>
+        <text>选择领导</text>
+      </view>
+      <picker mode="selector" range="{{leaderOptions}}" range-key="name" value="{{leaderIndex}}" bindchange="onLeaderChange">
+        <view class="form-picker-card">
+          <view style="display: flex; align-items: center;">
+            <text style="font-size: 48rpx; margin-right: 24rpx; color: var(--color-primary);">👤</text>
+            <text class="{{leaderIndex === -1 ? 'form-picker-placeholder' : ''}}" style="font-size: 36rpx;">
+              {{leaderIndex === -1 ? '点击选择签批领导' : leaderOptions[leaderIndex].name + ' (' + leaderOptions[leaderIndex].dept_name + ')'}}
+            </text>
+          </view>
+          <text style="font-size: 48rpx; color: var(--color-outline);">›</text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- Bento Layout: Matter Type + Document Number -->
+    <view style="display: grid; grid-template-columns: 1fr 1fr; gap: 64rpx; margin-bottom: 80rpx;">
+      <!-- Matter Type -->
+      <view>
+        <view class="form-label">
+          <text class="required">*</text>
+          <text>事项类型</text>
+        </view>
+        <picker mode="selector" range="{{typeOptions}}" value="{{typeIndex}}" bindchange="onTypeChange">
+          <view style="padding: 24rpx 8rpx; border-bottom: 4rpx solid var(--color-outline-variant); font-size: 36rpx;">
+            <text class="{{typeIndex === -1 ? 'form-picker-placeholder' : ''}}">
+              {{typeIndex === -1 ? '如:行政审批' : typeOptions[typeIndex]}}
+            </text>
+          </view>
+        </picker>
+      </view>
+
+      <!-- Document Number -->
+      <view>
+        <view class="form-label">
+          <text>文件文号</text>
+        </view>
+        <input 
+          class="form-input-underline" 
+          type="text" 
+          placeholder="〔2024〕第085号" 
+          value="{{fileNo}}"
+          bindinput="onFileNoInput"
+        />
+      </view>
+    </view>
+
+    <!-- Urgency Level - High Visibility Radio Grid -->
+    <view style="margin-bottom: 80rpx;">
+      <view class="form-label mb-4">
+        <text class="required">*</text>
+        <text>紧急程度</text>
+      </view>
+      <view class="radio-grid radio-grid-4">
+        <view 
+          class="radio-card {{urgency === 'special' ? 'radio-card-urgent' : ''}}"
+          bindtap="selectUrgency"
+          data-value="special"
+        >
+          <text>特提</text>
+        </view>
+        <view 
+          class="radio-card {{urgency === 'urgent' ? 'radio-card-active' : ''}}"
+          bindtap="selectUrgency"
+          data-value="urgent"
+        >
+          <text>特急</text>
+        </view>
+        <view 
+          class="radio-card {{urgency === 'expedited' ? 'radio-card-active' : ''}}"
+          bindtap="selectUrgency"
+          data-value="expedited"
+        >
+          <text>加急</text>
+        </view>
+        <view 
+          class="radio-card {{urgency === 'normal' ? 'radio-card-active' : ''}}"
+          bindtap="selectUrgency"
+          data-value="normal"
+        >
+          <text>平件</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- Bento Layout: Expected Duration + Accompanying Personnel -->
+    <view style="display: grid; grid-template-columns: 1fr 1fr; gap: 64rpx; margin-bottom: 80rpx;">
+      <!-- Expected Duration -->
+      <view>
+        <view class="form-label">
+          <text class="required">*</text>
+          <text>预计时长 (分钟)</text>
+        </view>
+        <view style="position: relative;">
+          <input 
+            class="form-input-underline" 
+            type="number" 
+            placeholder="15" 
+            value="{{duration}}"
+            bindinput="onDurationInput"
+          />
+          <text style="position: absolute; right: 16rpx; bottom: 24rpx; font-size: 28rpx; color: var(--color-on-surface-variant);">min</text>
+        </view>
+      </view>
+
+      <!-- Accompanying Personnel -->
+      <view>
+        <view class="form-label">
+          <text>陪同人员</text>
+        </view>
+        <input 
+          class="form-input-underline" 
+          type="text" 
+          placeholder="无" 
+          value="{{companions}}"
+          bindinput="onCompanionsInput"
+        />
+      </view>
+    </view>
+
+    <!-- Warning Section -->
+    <view class="warning-card">
+      <view class="warning-icon">⚠️</view>
+      <view>
+        <view class="warning-title">安全提示</view>
+        <view class="warning-text">
+          系统处于内网环境,请遵守保密条例。<text style="font-weight: 700;">严禁在此输入、上传任何涉密内容或敏感信息。</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- Fixed Bottom Actions -->
+<view class="fixed-bottom-bar">
+  <view class="btn-group">
+    <button class="btn btn-secondary" style="flex: 1;" bindtap="cancel">取消</button>
+    <button 
+      class="btn {{canSubmit ? 'btn-primary' : 'btn-disabled'}}" 
+      style="flex: 2; display: flex; align-items: center; justify-content: center; gap: 16rpx;"
+      bindtap="submit"
+      disabled="{{!canSubmit}}"
+    >
+      <text>立即预约</text>
+      <text style="font-size: 40rpx;">→</text>
+    </button>
+  </view>
+</view>
